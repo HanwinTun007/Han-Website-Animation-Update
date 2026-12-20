@@ -239,6 +239,8 @@
   }
 
   /* ---------- pointer effects (fine pointers, motion allowed) ---------- */
+  function isMouse(e) { return !e.pointerType || e.pointerType === 'mouse'; }
+
   function initCursor() {
     var root = document.documentElement;
     var dot = document.createElement('div');
@@ -249,50 +251,100 @@
     ring.setAttribute('aria-hidden', 'true');
     document.body.appendChild(dot);
     document.body.appendChild(ring);
-    root.classList.add('has-cursor');
 
-    var mx = -100, my = -100, rx = -100, ry = -100;
-    var rafId = null;
-    var visible = false;
+    var hoverSel = 'a, button, [role="button"], input, textarea, select, summary, label';
+    var x = 0, y = 0, rx = 0, ry = 0;
+    var rafId = null, last = 0, visible = false;
 
-    function render() {
-      rafId = null;
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
-      dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0) translate(-50%,-50%)';
-      ring.style.transform = 'translate3d(' + rx.toFixed(2) + 'px,' + ry.toFixed(2) + 'px,0) translate(-50%,-50%)';
-      if (Math.abs(mx - rx) > 0.1 || Math.abs(my - ry) > 0.1) schedule();
+    function place(el, px, py) {
+      el.style.transform = 'translate3d(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px,0) translate(-50%,-50%)';
     }
-    function schedule() { if (rafId === null) rafId = window.requestAnimationFrame(render); }
 
-    window.addEventListener('pointermove', function (e) {
-      if (e.pointerType && e.pointerType !== 'mouse') return;
-      mx = e.clientX; my = e.clientY;
+    function setHover(target) {
+      var on = !!(target && target.closest && target.closest(hoverSel));
+      ring.classList.toggle('is-hover', on);
+    }
+
+    function show(px, py, target) {
+      x = px; y = py;
       if (!visible) {
         visible = true;
-        rx = mx; ry = my;
-        root.classList.add('cursor-visible');
+        rx = x; ry = y;
+        last = 0;
+        place(dot, x, y);
+        place(ring, rx, ry);
+        // Only hide the native cursor once the custom one is actually on screen
+        root.classList.add('has-cursor', 'cursor-visible');
       }
+      setHover(target);
+    }
+
+    function hide() {
+      if (!visible) return;
+      visible = false;
+      root.classList.remove('has-cursor', 'cursor-visible');
+      ring.classList.remove('is-hover', 'is-down');
+      if (rafId !== null) { window.cancelAnimationFrame(rafId); rafId = null; }
+      last = 0;
+    }
+
+    function frame(now) {
+      rafId = null;
+      // Time-based easing so the ring feels the same at 60 Hz, 120 Hz or 144 Hz
+      var dt = last ? Math.min(50, now - last) : 16.7;
+      last = now;
+      var k = 1 - Math.exp(-dt / 60);
+      rx += (x - rx) * k;
+      ry += (y - ry) * k;
+      if (Math.abs(x - rx) < 0.05) rx = x;
+      if (Math.abs(y - ry) < 0.05) ry = y;
+      place(ring, rx, ry);
+      if (rx !== x || ry !== y) rafId = window.requestAnimationFrame(frame);
+      else last = 0;
+    }
+    function schedule() { if (rafId === null) rafId = window.requestAnimationFrame(frame); }
+
+    window.addEventListener('pointermove', function (e) {
+      if (!isMouse(e)) return;
+      show(e.clientX, e.clientY, e.target);
+      place(dot, x, y); // dot follows with zero latency; only the ring eases behind
       schedule();
     }, { passive: true });
 
-    var hoverSel = 'a, button, [role="button"], input, textarea, select, summary';
-    window.addEventListener('pointerover', function (e) {
-      var t = e.target && e.target.closest ? e.target.closest(hoverSel) : null;
-      ring.classList.toggle('is-hover', !!t);
+    root.addEventListener('pointerenter', function (e) {
+      if (!isMouse(e)) return;
+      show(e.clientX, e.clientY, e.target);
+      place(dot, x, y);
+      place(ring, x, y);
     });
-    window.addEventListener('pointerdown', function () { ring.classList.add('is-down'); });
-    window.addEventListener('pointerup', function () { ring.classList.remove('is-down'); });
-    root.addEventListener('pointerleave', function () {
-      visible = false;
-      root.classList.remove('cursor-visible');
-      ring.classList.remove('is-hover');
+    root.addEventListener('pointerleave', hide);
+    window.addEventListener('blur', hide);
+    window.addEventListener('pointercancel', hide);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) hide(); });
+
+    window.addEventListener('pointerdown', function (e) {
+      if (!visible || !isMouse(e)) return;
+      ring.classList.add('is-down');
+      setHover(e.target);
     });
+    window.addEventListener('pointerup', function (e) {
+      if (!isMouse(e)) return;
+      ring.classList.remove('is-down');
+      if (visible) setHover(e.target);
+    });
+
+    // Keep the hover state in sync when content scrolls under a still pointer
+    window.addEventListener('scroll', function () {
+      if (!visible || !document.elementFromPoint) return;
+      var el = document.elementFromPoint(x, y);
+      if (el) setHover(el);
+    }, { passive: true });
   }
 
   function initSpotlight() {
     $$('.panel, .hud div').forEach(function (el) {
       el.addEventListener('pointermove', function (e) {
+        if (!isMouse(e)) return;
         var r = el.getBoundingClientRect();
         el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
         el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
@@ -304,41 +356,68 @@
     var media = $('.heroMedia');
     var img = media ? $('.photo', media) : null;
     if (!media || !img) return;
-    var rafId = null, cx = 0, cy = 0, MAX = 6;
+    var rafId = null, cx = 0, cy = 0, MAX = 5, active = false;
 
     function apply() {
       rafId = null;
       img.style.transform = 'rotateX(' + cx.toFixed(2) + 'deg) rotateY(' + cy.toFixed(2) + 'deg) scale(1.012)';
     }
-    media.addEventListener('pointerenter', function () { media.classList.add('is-tilting'); });
+    function start() {
+      if (active) return;
+      active = true;
+      media.classList.add('is-tilting');
+    }
+    function reset() {
+      if (rafId !== null) { window.cancelAnimationFrame(rafId); rafId = null; }
+      if (!active) return;
+      active = false;
+      media.classList.remove('is-tilting');
+      img.style.transform = '';
+    }
+
+    media.addEventListener('pointerenter', function (e) {
+      if (isMouse(e)) start();
+    });
     media.addEventListener('pointermove', function (e) {
+      if (!isMouse(e)) return;
+      start(); // also covers the pointer already resting on the photo when the page loads
       var r = media.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width - 0.5;
-      var py = (e.clientY - r.top) / r.height - 0.5;
+      var px = clamp((e.clientX - r.left) / r.width - 0.5, -0.5, 0.5);
+      var py = clamp((e.clientY - r.top) / r.height - 0.5, -0.5, 0.5);
       cx = -py * MAX;
       cy = px * MAX * 1.4;
       if (rafId === null) rafId = window.requestAnimationFrame(apply);
     }, { passive: true });
-    media.addEventListener('pointerleave', function () {
-      if (rafId !== null) { window.cancelAnimationFrame(rafId); rafId = null; }
-      media.classList.remove('is-tilting');
-      img.style.transform = '';
-    });
+    media.addEventListener('pointerleave', reset);
+    media.addEventListener('pointercancel', reset);
+    window.addEventListener('blur', reset);
+    window.addEventListener('scroll', reset, { passive: true });
+    window.addEventListener('resize', reset, { passive: true });
   }
 
   function initMagnetic() {
     $$('.btn').forEach(function (btn) {
+      function reset() {
+        btn.style.setProperty('--mag-x', '0px');
+        btn.style.setProperty('--mag-y', '0px');
+      }
       btn.addEventListener('pointermove', function (e) {
-        var r = btn.getBoundingClientRect();
-        var x = clamp((e.clientX - r.left - r.width / 2) * 0.22, -8, 8);
-        var y = clamp((e.clientY - r.top - r.height / 2) * 0.3, -6, 6);
+        if (!isMouse(e)) return;
+        // Measure the layout position (offsetLeft/Top ignore the button's own
+        // translate), so the magnet never chases its own movement.
+        var parent = btn.offsetParent || document.body;
+        var pr = parent.getBoundingClientRect();
+        var cx = pr.left + btn.offsetLeft + btn.offsetWidth / 2;
+        var cy = pr.top + btn.offsetTop + btn.offsetHeight / 2;
+        var x = clamp((e.clientX - cx) * 0.22, -8, 8);
+        var y = clamp((e.clientY - cy) * 0.3, -6, 6);
         btn.style.setProperty('--mag-x', x.toFixed(1) + 'px');
         btn.style.setProperty('--mag-y', y.toFixed(1) + 'px');
       }, { passive: true });
-      btn.addEventListener('pointerleave', function () {
-        btn.style.setProperty('--mag-x', '0px');
-        btn.style.setProperty('--mag-y', '0px');
-      });
+      btn.addEventListener('pointerleave', reset);
+      btn.addEventListener('pointercancel', reset);
+      window.addEventListener('blur', reset);
+      window.addEventListener('scroll', reset, { passive: true });
     });
   }
 

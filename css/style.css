@@ -75,7 +75,7 @@ nav ul a:hover::after,nav ul a:focus-visible::after,nav ul a.is-active::after{tr
 .photo{display:block;width:100%;aspect-ratio:3/4;height:auto;border-radius:0;border:1px solid var(--line);box-shadow:12px 12px 0 var(--line);object-fit:contain;background:var(--surface);transform-origin:center;will-change:transform;transition:transform .7s var(--ease),box-shadow .5s var(--ease)}
 .heroMedia.is-tilting .photo{transition:transform .08s linear,box-shadow .5s var(--ease)}
 .heroMedia:hover .photo{box-shadow:16px 16px 0 var(--line)}
-@media (max-width:900px){.hero{display:block}.heroMedia{display:block;width:100%;max-width:420px;margin:0 0 28px;perspective:none}.heroMedia .photo{box-shadow:8px 8px 0 var(--line)}}
+@media (max-width:900px){.hero{display:block}.heroMedia{display:block;width:100%;max-width:420px;margin:0 0 28px}.heroMedia .photo{box-shadow:8px 8px 0 var(--line)}}
 #top{background:none}
 .hero{padding:80px 0 56px}
 .hero h1{font-size:clamp(3.2rem,10vw,7rem);font-weight:700;letter-spacing:-.02em;text-transform:uppercase}
@@ -114,7 +114,9 @@ h2::before{content:"// ";color:var(--pink)}
 .panel p{margin:0 0 .9em;max-width:40em}
 .panel p:last-child{margin:0}
 .panel::before,.hud div::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--spot),transparent 65%);opacity:0;transition:opacity .45s ease}
-.panel:hover::before,.hud div:hover::before{opacity:1}
+@media (hover:hover){
+  .panel:hover::before,.hud div:hover::before{opacity:1}
+}
 
 .row{display:grid;grid-template-columns:160px 1fr;gap:6px 28px;padding:22px 0;border-top:1px solid var(--line)}
 .row:first-child{border-top:0;padding-top:0}
@@ -191,7 +193,7 @@ html.is-loaded .loader{opacity:0;visibility:hidden;pointer-events:none}
 .toTop:hover span{translate:0 -2px}
 
 /* Custom cursor (added by JS on fine pointers only) */
-.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;z-index:1000;pointer-events:none;border-radius:50%;mix-blend-mode:difference;opacity:0;transition:opacity .25s ease}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;z-index:1000;pointer-events:none;border-radius:50%;mix-blend-mode:difference;opacity:0;will-change:transform;transition:opacity .2s ease}
 html.has-cursor.cursor-visible .cursor-dot,html.has-cursor.cursor-visible .cursor-ring{opacity:1}
 .cursor-dot{width:6px;height:6px;background:#FFFFFF}
 .cursor-ring{width:34px;height:34px;border:1.5px solid #FFFFFF;scale:1;transition:opacity .25s ease,scale .3s var(--ease),background-color .3s ease}
