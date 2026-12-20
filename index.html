@@ -3,14 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('js');</script>
 <meta name="description" content="Portfolio of Han Win Tun, aspiring data analyst and Data Science student in Berlin.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Han Win Tun – Aspiring Data Analyst">
+<meta property="og:description" content="Portfolio of Han Win Tun, aspiring data analyst and Data Science student in Berlin.">
 <title>Han Win Tun – Aspiring Data Analyst</title>
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
 </head>
 <body>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <div class="loader-logo">HWT<span>_</span></div>
+    <div class="loader-bar"><span id="loaderBar"></span></div>
+    <div class="loader-text mono"><span id="loaderPct">0</span>%</div>
+  </div>
+</div>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
 <header>
   <nav class="wrap" aria-label="Main">
     <a class="logo" href="#top">HWT</a>
@@ -26,40 +42,42 @@
 </header>
 
 <main id="top">
-  <div class="wrap hero">
-    <img class="photo" src="assets/images/hero-photo.jpg" alt="Han Win Tun standing in front of a museum in Berlin">
+  <div class="wrap hero" data-reveal-stagger>
+    <div class="heroMedia" data-reveal="right">
+      <img class="photo" src="assets/images/hero-photo.jpg" width="720" height="960" decoding="async" alt="Han Win Tun standing in front of a museum in Berlin">
+    </div>
     <div class="heroText">
-    <h1><span>Han</span><span>Win Tun</span></h1>
-    <p class="role">Aspiring Data Analyst</p>
-    <p class="intro">Data Science student in Berlin who turns messy data into clear, practical answers, with a background in networks, IoT and cybersecurity.</p>
-    <div class="btns">
+    <h1 data-reveal="up"><span>Han</span><span>Win Tun</span></h1>
+    <p class="role" data-reveal="up"><span class="sr-only">Aspiring Data Analyst</span><span class="role-text" id="roleText" data-text="Aspiring Data Analyst" aria-hidden="true">Aspiring Data Analyst</span></p>
+    <p class="intro" data-reveal="up">Data Science student in Berlin who turns messy data into clear, practical answers, with a background in networks, IoT and cybersecurity.</p>
+    <div class="btns" data-reveal="up">
       <a class="btn primary" href="#experience">See my experience</a>
       <a class="btn" href="#contact">Get in touch</a>
     </div>
     </div>
     <dl class="hud">
-      <div><dt>Role</dt><dd>Data analyst</dd></div>
-      <div><dt>Location</dt><dd>Berlin, DE</dd></div>
-      <div><dt>Languages</dt><dd>3 spoken</dd></div>
-      <div><dt>Certificates</dt><dd>6 completed</dd></div>
+      <div data-reveal="up"><dt>Role</dt><dd>Data analyst</dd></div>
+      <div data-reveal="up"><dt>Location</dt><dd>Berlin, DE</dd></div>
+      <div data-reveal="up"><dt>Languages</dt><dd><span data-count="3">3</span> spoken</dd></div>
+      <div data-reveal="up"><dt>Certificates</dt><dd><span data-count="6">6</span> completed</dd></div>
     </dl>
   </div>
 
-  <section id="about">
+  <section id="about" data-reveal-stagger>
     <div class="wrap">
-      <h2>About</h2>
-      <div class="panel">
+      <h2 data-reveal="left">About</h2>
+      <div class="panel" data-reveal="up">
         <p>I’m a Data Science student with hands-on experience in Python, data analysis and machine learning fundamentals. My background in Internet of Things, network engineering, cybersecurity and artificial intelligence helps me see how data is collected, moved and protected.</p>
         <p>I’m growing my skills in Python and statistics, and I like analysing data to solve real-world problems with practical, interpretable models.</p>
       </div>
     </div>
   </section>
 
-  <section id="experience">
+  <section id="experience" data-reveal-stagger>
     <div class="wrap">
-      <h2>Experience</h2>
-      <div class="panel">
-        <div class="row">
+      <h2 data-reveal="left">Experience</h2>
+      <div class="panel" data-reveal="up">
+        <div class="row" data-reveal="up">
           <time>2026</time>
           <div>
             <h3>Business Analyst Intern</h3>
@@ -72,7 +90,7 @@
             </ul>
           </div>
         </div>
-        <div class="row">
+        <div class="row" data-reveal="up">
           <time>Student community</time>
           <div>
             <h3>Event Planner</h3>
@@ -80,66 +98,66 @@
             <ul>
               <li>Helped plan and organise events for the James Cook University Myanmar student community.</li>
             </ul>
-            <figure class="evt"><img src="assets/images/jcu-event.jpg" alt="Group photo of students in traditional Myanmar clothing in front of a James Cook University slide" loading="lazy"><figcaption>JCU Myanmar Student Community event</figcaption></figure>
+            <figure class="evt"><img src="assets/images/jcu-event.jpg" width="1000" height="750" decoding="async" alt="Group photo of students in traditional Myanmar clothing in front of a James Cook University slide" loading="lazy"><figcaption>JCU Myanmar Student Community event</figcaption></figure>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="skills">
+  <section id="skills" data-reveal-stagger>
     <div class="wrap">
-      <h2>Skills</h2>
-      <div class="panel">
+      <h2 data-reveal="left">Skills</h2>
+      <div class="panel" data-reveal="up">
         <div class="groups">
-          <div><h3>Programming</h3><ul class="chips"><li>Python</li><li>R</li><li>C++</li></ul></div>
-          <div><h3>IoT and systems</h3><ul class="chips"><li>IoT architecture</li><li>MQTT</li><li>HTTP</li><li>CoAP</li><li>IPsec</li></ul></div>
-          <div><h3>Cybersecurity</h3><ul class="chips"><li>Security principles</li><li>Network security</li><li>Access control</li></ul></div>
+          <div data-reveal="up"><h3>Programming</h3><ul class="chips"><li>Python</li><li>R</li><li>C++</li></ul></div>
+          <div data-reveal="up"><h3>IoT and systems</h3><ul class="chips"><li>IoT architecture</li><li>MQTT</li><li>HTTP</li><li>CoAP</li><li>IPsec</li></ul></div>
+          <div data-reveal="up"><h3>Cybersecurity</h3><ul class="chips"><li>Security principles</li><li>Network security</li><li>Access control</li></ul></div>
         </div>
         <div class="extra">
-          <div><h3>Soft skills</h3><p>Problem solving, collaboration, adaptability</p></div>
-          <div><h3>Burmese</h3><p>Native</p></div>
-          <div><h3>English</h3><p>Professional working proficiency</p></div>
-          <div><h3>German</h3><p>Basic greetings</p></div>
+          <div data-reveal="up"><h3>Soft skills</h3><p>Problem solving, collaboration, adaptability</p></div>
+          <div data-reveal="up"><h3>Burmese</h3><p>Native</p></div>
+          <div data-reveal="up"><h3>English</h3><p>Professional working proficiency</p></div>
+          <div data-reveal="up"><h3>German</h3><p>Basic greetings</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="education">
+  <section id="education" data-reveal-stagger>
     <div class="wrap">
-      <h2>Education</h2>
-      <div class="panel">
-        <div class="row"><time>2024 – 2026</time><div><h3>Bachelor of Science majoring in Data Science</h3><p class="org">James Cook University, Singapore</p></div></div>
-        <div class="row"><time>2023 – 2024</time><div><h3>Diploma in Ethical Hacking and Cyber Security (NCFE UK)</h3><p class="org">Y-Max University</p></div></div>
-        <div class="row"><time>2022 – 2023</time><div><h3>Diploma in Network Engineering (NCFE UK)</h3><p class="org">Y-Max University</p></div></div>
-        <div class="row"><time>2022 – 2023</time><div><h3>Pearson BTEC Level 3 (Foundation Diploma)</h3><p class="org">GUSTO University</p></div></div>
+      <h2 data-reveal="left">Education</h2>
+      <div class="panel" data-reveal="up">
+        <div class="row" data-reveal="up"><time>2024 – 2026</time><div><h3>Bachelor of Science majoring in Data Science</h3><p class="org">James Cook University, Singapore</p></div></div>
+        <div class="row" data-reveal="up"><time>2023 – 2024</time><div><h3>Diploma in Ethical Hacking and Cyber Security (NCFE UK)</h3><p class="org">Y-Max University</p></div></div>
+        <div class="row" data-reveal="up"><time>2022 – 2023</time><div><h3>Diploma in Network Engineering (NCFE UK)</h3><p class="org">Y-Max University</p></div></div>
+        <div class="row" data-reveal="up"><time>2022 – 2023</time><div><h3>Pearson BTEC Level 3 (Foundation Diploma)</h3><p class="org">GUSTO University</p></div></div>
       </div>
     </div>
   </section>
 
-  <section id="certifications">
+  <section id="certifications" data-reveal-stagger>
     <div class="wrap">
-      <h2>Key achievements</h2>
-      <div class="panel">
+      <h2 data-reveal="left">Key achievements</h2>
+      <div class="panel" data-reveal="up">
         <ul class="certs">
-          <li><span>Google</span><strong>Foundations of User Experience (UX) Design</strong></li>
-          <li><span>Twinkle University</span><strong>CCNA 200-301</strong></li>
-          <li><span>KMD</span><strong>Basic Software Engineering</strong></li>
-          <li><span>Great Learning Academy</span><strong>AI and Big Data in IoT / Blockchain Basics</strong></li>
-          <li><span>Click Top Engineering Co., Ltd</span><strong>Python for Data Analysis</strong></li>
-          <li><span>Charles Sturt University</span><strong>Enterprise Cybersecurity Fundamentals / Practical AI for non-coders</strong></li>
+          <li data-reveal="up"><span>Google</span><strong>Foundations of User Experience (UX) Design</strong></li>
+          <li data-reveal="up"><span>Twinkle University</span><strong>CCNA 200-301</strong></li>
+          <li data-reveal="up"><span>KMD</span><strong>Basic Software Engineering</strong></li>
+          <li data-reveal="up"><span>Great Learning Academy</span><strong>AI and Big Data in IoT / Blockchain Basics</strong></li>
+          <li data-reveal="up"><span>Click Top Engineering Co., Ltd</span><strong>Python for Data Analysis</strong></li>
+          <li data-reveal="up"><span>Charles Sturt University</span><strong>Enterprise Cybersecurity Fundamentals / Practical AI for non-coders</strong></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="contact">
+  <section id="contact" class="contact" data-reveal-stagger>
     <div class="wrap">
-      <h2>Contact</h2>
-      <div class="panel">
-        <p><a class="mail" href="mailto:hanwintuneric@gmail.com">hanwintuneric@gmail.com</a></p>
-        <div class="links">
+      <h2 data-reveal="left">Contact</h2>
+      <div class="panel" data-reveal="up">
+        <p data-reveal="up"><a class="mail" href="mailto:hanwintuneric@gmail.com">hanwintuneric@gmail.com</a></p>
+        <div class="links" data-reveal="up">
           <a href="https://www.linkedin.com/in/han-win-tun-8152b7356/" rel="noopener" target="_blank">LinkedIn</a>
           <a href="https://www.datascienceportfol.io/hanwintuneric" rel="noopener">Data science portfolio</a>
           <span>Berlin, Germany</span>
@@ -149,8 +167,8 @@
   </section>
 </main>
 
-<footer><div class="wrap">© 2026 Han Win Tun</div></footer>
+<footer data-reveal="fade"><div class="wrap">© 2026 Han Win Tun</div></footer>
 
-<script src="js/main.js" defer></script>
+<button class="toTop" id="toTop" type="button" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 </body>
 </html>

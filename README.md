@@ -15,10 +15,25 @@ A static site (plain HTML, CSS and JavaScript) with no build step or dependencie
 ├── assets/
 │   └── images/
 │       ├── hero-photo.jpg  # Hero portrait
-│       └── jcu-event.jpg   # JCU Myanmar Student Community event photo
+│       ├── jcu-event.jpg   # JCU Myanmar Student Community event photo
+│       └── favicon.svg     # Browser tab icon
 ├── .gitignore
 └── README.md
 ```
+
+## Animations & interactions
+
+All motion is hand-written with CSS and vanilla JavaScript — no libraries.
+
+- **Loading screen:** short branded intro (`HWT_` + progress bar) that fades out once the page is ready (max ~1.4 s, with a CSS failsafe so it can never get stuck).
+- **Hero entrance:** staggered fade/slide-in, typewriter effect for the role line, and HUD numbers counting up.
+- **Scroll reveals:** sections, rows, skill groups and certificates animate in as they enter the viewport (IntersectionObserver + Web Animations API).
+- **Hover effects:** animated nav/contact underlines, button lift + shadow + sheen, skill chip lift, certificate slide, image zoom on the event photo, and the outlined "WIN TUN" fills in on hover.
+- **Pointer effects (desktop, fine pointers only):** custom dot-and-ring cursor, spotlight glow following the pointer on panels/HUD cards, 3D tilt on the portrait, magnetic buttons.
+- **Theme switch:** circular reveal from the click position (View Transitions API, with an instant fallback) plus a spinning icon.
+- **Scroll UI:** top progress bar, header shadow when scrolled, active nav link highlighting, and a back-to-top button.
+
+**Accessibility:** everything respects `prefers-reduced-motion: reduce` (loader, reveals, typewriter, counters and pointer effects are skipped, and CSS animations are disabled). The site also works without JavaScript — content is never hidden by CSS.
 
 ## Run locally
 
