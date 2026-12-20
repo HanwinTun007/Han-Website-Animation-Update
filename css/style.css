@@ -192,14 +192,6 @@ html.is-loaded .loader{opacity:0;visibility:hidden;pointer-events:none}
 .toTop span{display:block;transition:translate .3s var(--ease)}
 .toTop:hover span{translate:0 -2px}
 
-/* Custom cursor (added by JS on fine pointers only) */
-.cursor-ring{position:fixed;top:0;left:0;z-index:1000;width:34px;height:34px;pointer-events:none;border-radius:50%;border:1.5px solid #FFFFFF;mix-blend-mode:difference;opacity:0;will-change:transform;scale:1;transition:opacity .2s ease,scale .3s var(--ease),background-color .3s ease}
-html.has-cursor.cursor-visible .cursor-ring{opacity:1}
-.cursor-ring.is-hover{scale:1.6;background-color:rgba(255,255,255,.14)}
-.cursor-ring.is-down{scale:.8}
-html.has-cursor,html.has-cursor *{cursor:none!important}
-@media (hover:none),(pointer:coarse){.cursor-ring{display:none!important}}
-
 /* Theme switch: circular reveal where supported */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-old(root){z-index:1}
@@ -209,11 +201,10 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   html.js .loader{display:none!important}
-  .cursor-ring{display:none!important}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
 @media print{
-  header,.loader,.scroll-progress,.toTop,.cursor-ring{display:none!important}
+  header,.loader,.scroll-progress,.toTop{display:none!important}
   body{background:#fff;color:#000}
   .panel{break-inside:avoid}
 }

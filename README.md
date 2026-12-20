@@ -29,7 +29,7 @@ All motion is hand-written with CSS and vanilla JavaScript — no libraries.
 - **Hero entrance:** staggered fade/slide-in, typewriter effect for the role line, and HUD numbers counting up.
 - **Scroll reveals:** sections, rows, skill groups and certificates animate in as they enter the viewport (IntersectionObserver + Web Animations API).
 - **Hover effects:** animated nav/contact underlines, button lift + shadow + sheen, skill chip lift, certificate slide, image zoom on the event photo, and the outlined "WIN TUN" fills in on hover.
-- **Pointer effects (desktop, fine pointers only):** custom dot-and-ring cursor, spotlight glow following the pointer on panels/HUD cards, 3D tilt on the portrait, magnetic buttons.
+- **Pointer effects (desktop, fine pointers only):** spotlight glow following the pointer on panels/HUD cards, 3D tilt on the portrait, magnetic buttons.
 - **Theme switch:** circular reveal from the click position (View Transitions API, with an instant fallback) plus a spinning icon.
 - **Scroll UI:** top progress bar, header shadow when scrolled, active nav link highlighting, and a back-to-top button.
 

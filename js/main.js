@@ -241,99 +241,6 @@
   /* ---------- pointer effects (fine pointers, motion allowed) ---------- */
   function isMouse(e) { return !e.pointerType || e.pointerType === 'mouse'; }
 
-  function initCursor() {
-    var root = document.documentElement;
-    var ring = document.createElement('div');
-    ring.className = 'cursor-ring';
-    ring.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(ring);
-
-    var hoverSel = 'a, button, [role="button"], input, textarea, select, summary, label';
-    var x = 0, y = 0, rx = 0, ry = 0;
-    var rafId = null, last = 0, visible = false;
-
-    function place(el, px, py) {
-      el.style.transform = 'translate3d(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px,0) translate(-50%,-50%)';
-    }
-
-    function setHover(target) {
-      var on = !!(target && target.closest && target.closest(hoverSel));
-      ring.classList.toggle('is-hover', on);
-    }
-
-    function show(px, py, target) {
-      x = px; y = py;
-      if (!visible) {
-        visible = true;
-        rx = x; ry = y;
-        last = 0;
-        place(ring, rx, ry);
-        // Only hide the native cursor once the custom one is actually on screen
-        root.classList.add('has-cursor', 'cursor-visible');
-      }
-      setHover(target);
-    }
-
-    function hide() {
-      if (!visible) return;
-      visible = false;
-      root.classList.remove('has-cursor', 'cursor-visible');
-      ring.classList.remove('is-hover', 'is-down');
-      if (rafId !== null) { window.cancelAnimationFrame(rafId); rafId = null; }
-      last = 0;
-    }
-
-    function frame(now) {
-      rafId = null;
-      // Time-based easing so the ring feels the same at 60 Hz, 120 Hz or 144 Hz
-      var dt = last ? Math.min(50, now - last) : 16.7;
-      last = now;
-      var k = 1 - Math.exp(-dt / 45);
-      rx += (x - rx) * k;
-      ry += (y - ry) * k;
-      if (Math.abs(x - rx) < 0.05) rx = x;
-      if (Math.abs(y - ry) < 0.05) ry = y;
-      place(ring, rx, ry);
-      if (rx !== x || ry !== y) rafId = window.requestAnimationFrame(frame);
-      else last = 0;
-    }
-    function schedule() { if (rafId === null) rafId = window.requestAnimationFrame(frame); }
-
-    window.addEventListener('pointermove', function (e) {
-      if (!isMouse(e)) return;
-      show(e.clientX, e.clientY, e.target);
-      schedule();
-    }, { passive: true });
-
-    root.addEventListener('pointerenter', function (e) {
-      if (!isMouse(e)) return;
-      show(e.clientX, e.clientY, e.target);
-      place(ring, x, y);
-    });
-    root.addEventListener('pointerleave', hide);
-    window.addEventListener('blur', hide);
-    window.addEventListener('pointercancel', hide);
-    document.addEventListener('visibilitychange', function () { if (document.hidden) hide(); });
-
-    window.addEventListener('pointerdown', function (e) {
-      if (!visible || !isMouse(e)) return;
-      ring.classList.add('is-down');
-      setHover(e.target);
-    });
-    window.addEventListener('pointerup', function (e) {
-      if (!isMouse(e)) return;
-      ring.classList.remove('is-down');
-      if (visible) setHover(e.target);
-    });
-
-    // Keep the hover state in sync when content scrolls under a still pointer
-    window.addEventListener('scroll', function () {
-      if (!visible || !document.elementFromPoint) return;
-      var el = document.elementFromPoint(x, y);
-      if (el) setHover(el);
-    }, { passive: true });
-  }
-
   function initSpotlight() {
     $$('.panel, .hud div').forEach(function (el) {
       el.addEventListener('pointermove', function (e) {
@@ -416,7 +323,6 @@
 
   function initPointerEffects() {
     if (!finePointer() || reduceMotion()) return;
-    initCursor();
     initSpotlight();
     initTilt();
     initMagnetic();
