@@ -243,13 +243,9 @@
 
   function initCursor() {
     var root = document.documentElement;
-    var dot = document.createElement('div');
     var ring = document.createElement('div');
-    dot.className = 'cursor-dot';
     ring.className = 'cursor-ring';
-    dot.setAttribute('aria-hidden', 'true');
     ring.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(dot);
     document.body.appendChild(ring);
 
     var hoverSel = 'a, button, [role="button"], input, textarea, select, summary, label';
@@ -271,7 +267,6 @@
         visible = true;
         rx = x; ry = y;
         last = 0;
-        place(dot, x, y);
         place(ring, rx, ry);
         // Only hide the native cursor once the custom one is actually on screen
         root.classList.add('has-cursor', 'cursor-visible');
@@ -293,7 +288,7 @@
       // Time-based easing so the ring feels the same at 60 Hz, 120 Hz or 144 Hz
       var dt = last ? Math.min(50, now - last) : 16.7;
       last = now;
-      var k = 1 - Math.exp(-dt / 60);
+      var k = 1 - Math.exp(-dt / 45);
       rx += (x - rx) * k;
       ry += (y - ry) * k;
       if (Math.abs(x - rx) < 0.05) rx = x;
@@ -307,14 +302,12 @@
     window.addEventListener('pointermove', function (e) {
       if (!isMouse(e)) return;
       show(e.clientX, e.clientY, e.target);
-      place(dot, x, y); // dot follows with zero latency; only the ring eases behind
       schedule();
     }, { passive: true });
 
     root.addEventListener('pointerenter', function (e) {
       if (!isMouse(e)) return;
       show(e.clientX, e.clientY, e.target);
-      place(dot, x, y);
       place(ring, x, y);
     });
     root.addEventListener('pointerleave', hide);
