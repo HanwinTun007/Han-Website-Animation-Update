@@ -10,11 +10,20 @@
 <meta property="og:title" content="Han Win Tun – Aspiring Data Analyst">
 <meta property="og:description" content="Portfolio of Han Win Tun, aspiring data analyst and Data Science student in Berlin.">
 <title>Han Win Tun – Aspiring Data Analyst</title>
-<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="icon" href="assets/images/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" sizes="any">
+<link rel="icon" type="image/png" href="assets/images/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<style>.logo{display:inline-flex;align-items:center;gap:8px}.logo-mark{flex:none;width:26px;height:26px}
+.qr-row{display:flex;flex-wrap:wrap;gap:28px;margin-top:32px}
+.qr-row figure{margin:0;text-align:center}
+.qr-row a{display:block;background:#fff;padding:6px;border:1px solid var(--line)}
+.qr-row img{display:block;width:clamp(120px,26vw,160px);height:auto}
+.qr-row figcaption{margin-top:8px;font:500 .85rem "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}</style>
 <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -29,15 +38,13 @@
 
 <header>
   <nav class="wrap" aria-label="Main">
-    <a class="logo" href="#top">HWT</a>
+    <a class="logo" href="#top" aria-label="Han Win Tun, back to top"><svg class="logo-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="27" height="27" rx="5"/><path d="M10 9v14M22 9v14M10 17l4.5-4 3.5 6 4-4"/></svg><span>HWT</span></a>
     <ul>
       <li class="hide"><a href="#about">About</a></li>
       <li class="hide"><a href="#experience">Experience</a></li>
-      <li class="hide"><a href="#education">Education</a></li>
-       <li class="hide"><a href="#skills">Skills</a></li>
       <li class="hide"><a href="#activities">Activities</a></li>
-     
-      
+      <li class="hide"><a href="#skills">Skills</a></li>
+      <li class="hide"><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><button id="theme" type="button" aria-label="Switch to light mode"><span id="themeIcon" aria-hidden="true">☀</span><span id="themeLabel">Light mode</span></button></li>
     </ul>
@@ -59,7 +66,7 @@
     </div>
     </div>
     <dl class="hud">
-      <div data-reveal="up"><dt>Role</dt><dd>Data Analyst</dd></div>
+      <div data-reveal="up"><dt>Role</dt><dd>Data analyst</dd></div>
       <div data-reveal="up"><dt>Location</dt><dd>Berlin, DE</dd></div>
       <div data-reveal="up"><dt>Languages</dt><dd><span data-count="3">3</span> spoken</dd></div>
       <div data-reveal="up"><dt>Certificates</dt><dd><span data-count="6">6</span> completed</dd></div>
@@ -98,15 +105,21 @@
     </div>
   </section>
 
-  <section id="education" data-reveal-stagger>
+  <section id="activities" data-reveal-stagger>
     <div class="wrap">
-      <h2 data-reveal="left">Education</h2>
+      <h2 data-reveal="left">Extra activities</h2>
       <div class="panel" data-reveal="up">
-        <div class="row" data-reveal="up"><time>2026 – 2028</time><div><h3>Master of Computer Science in Big Data & AI</h3><p class="org">SRH University, Berlin, Germany</p></div></div>
-        <div class="row" data-reveal="up"><time>2024 – 2026</time><div><h3>Bachelor of Science majoring in Data Science</h3><p class="org">James Cook University, Singapore</p></div></div>
-        <div class="row" data-reveal="up"><time>2023 – 2024</time><div><h3>Diploma in Ethical Hacking and Cyber Security (NCFE UK)</h3><p class="org">Y-Max University</p></div></div>
-        <div class="row" data-reveal="up"><time>2022 – 2023</time><div><h3>Diploma in Network Engineering (NCFE UK)</h3><p class="org">Y-Max University</p></div></div>
-        <div class="row" data-reveal="up"><time>2022 – 2023</time><div><h3>Pearson BTEC Level 3 (Foundation Diploma)</h3><p class="org">GUSTO University</p></div></div>
+        <div class="row" data-reveal="up">
+          <h3>Event Planner</h3>
+          <div>
+            <h3>JCU Myanmar Student Community</h3>
+            <time>2026</time>
+            <ul>
+              <li>Helped plan and organise events for the James Cook University Myanmar student community.</li>
+            </ul>
+            <figure class="evt"><img src="assets/images/jcu-event.jpg" width="1000" height="750" decoding="async" alt="Group photo of students in traditional Myanmar clothing in front of a James Cook University slide" loading="lazy"><figcaption>JCU Myanmar Student Community event</figcaption></figure>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -130,28 +143,17 @@
     </div>
   </section>
 
-  <section id="activities" data-reveal-stagger>
+  <section id="education" data-reveal-stagger>
     <div class="wrap">
-      <h2 data-reveal="left">Extra activities</h2>
+      <h2 data-reveal="left">Education</h2>
       <div class="panel" data-reveal="up">
-        <div class="row" data-reveal="up">
-          <h3>Event Planner</h3>
-          <div>
-            <h3>JCU Myanmar Student Community</h3>
-            <time>2026</time>
-            <ul>
-              <li>Helped plan and organise events for the James Cook University Myanmar student community.</li>
-            </ul>
-            <figure class="evt"><img src="assets/images/jcu-event.jpg" width="1000" height="750" decoding="async" alt="Group photo of students in traditional Myanmar clothing in front of a James Cook University slide" loading="lazy"><figcaption>JCU Myanmar Student Community event</figcaption></figure>
-          </div>
-        </div>
+        <div class="row" data-reveal="up"><time>2024 – 2026</time><div><h3>Bachelor of Science majoring in Data Science</h3><p class="org">James Cook University, Singapore</p></div></div>
+        <div class="row" data-reveal="up"><time>2023 – 2024</time><div><h3>Diploma in Ethical Hacking and Cyber Security (NCFE UK)</h3><p class="org">Y-Max University</p></div></div>
+        <div class="row" data-reveal="up"><time>2022 – 2023</time><div><h3>Diploma in Network Engineering (NCFE UK)</h3><p class="org">Y-Max University</p></div></div>
+        <div class="row" data-reveal="up"><time>2022 – 2023</time><div><h3>Pearson BTEC Level 3 (Foundation Diploma)</h3><p class="org">GUSTO University</p></div></div>
       </div>
     </div>
   </section>
-
-  
-
-
 
   <section id="certifications" data-reveal-stagger>
     <div class="wrap">
@@ -180,6 +182,11 @@
           <a href="https://github.com/HanwinTun007" rel="noopener" target="_blank">GitHub</a>
           <a href="https://www.datascienceportfol.io/hanwintuneric" rel="noopener">Data science portfolio</a>
           <span>Berlin, Germany</span>
+        </div>
+        <div class="qr-row" data-reveal="up">
+          <figure><a href="https://github.com/HanwinTun007" rel="noopener" target="_blank"><img src="assets/images/qr-github.png" width="574" height="574" loading="lazy" decoding="async" alt="QR code that opens Han Win Tun’s GitHub profile"></a><figcaption>GitHub</figcaption></figure>
+          <figure><a href="https://www.linkedin.com/in/han-win-tun-8152b7356/" rel="noopener" target="_blank"><img src="assets/images/qr-linkedin.png" width="686" height="686" loading="lazy" decoding="async" alt="QR code that opens Han Win Tun’s LinkedIn profile"></a><figcaption>LinkedIn</figcaption></figure>
+          <figure><a href="https://www.datascienceportfol.io/hanwintuneric" rel="noopener" target="_blank"><img src="assets/images/qr-portfolio.png" width="686" height="686" loading="lazy" decoding="async" alt="QR code that opens Han Win Tun’s data science portfolio"></a><figcaption>Data science portfolio</figcaption></figure>
         </div>
       </div>
     </div>
