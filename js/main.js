@@ -202,6 +202,25 @@
     var navLinks = $$('nav ul a[href^="#"]');
     var sections = navLinks.map(function (a) { return $(a.getAttribute('href')); }).filter(Boolean);
     var ticking = false;
+    var lockedHref = '';   // set when a nav link is clicked, until the scroll settles
+    var lockTimer = null;
+
+    function setActive(current) {
+      navLinks.forEach(function (a) {
+        var on = a.getAttribute('href') === current;
+        a.classList.toggle('is-active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }
+
+    function releaseLockSoon() {
+      if (!lockedHref) return;
+      window.clearTimeout(lockTimer);
+      lockTimer = window.setTimeout(function () {
+        lockedHref = '';
+        requestUpdate();
+      }, 220);
+    }
 
     function update() {
       ticking = false;
@@ -214,11 +233,15 @@
       var probe = y + 140;
       var current = '';
       sections.forEach(function (sec) { if (sec.offsetTop <= probe) current = '#' + sec.id; });
-      navLinks.forEach(function (a) {
-        var on = a.getAttribute('href') === current;
-        a.classList.toggle('is-active', on);
-        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-      });
+
+      // At the very bottom the last section (Contact) may be too short to reach the probe line.
+      var atBottom = docH > 0 && y >= docH - 4;
+      if (atBottom && sections.length) current = '#' + sections[sections.length - 1].id;
+
+      // Right after a nav click, keep the clicked link active while the page scrolls there.
+      if (lockedHref) current = lockedHref;
+
+      setActive(current);
     }
 
     function requestUpdate() {
@@ -227,8 +250,19 @@
       window.requestAnimationFrame(update);
     }
 
-    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('scroll', function () {
+      releaseLockSoon();
+      requestUpdate();
+    }, { passive: true });
     window.addEventListener('resize', requestUpdate, { passive: true });
+
+    navLinks.forEach(function (a) {
+      a.addEventListener('click', function () {
+        lockedHref = a.getAttribute('href');
+        setActive(lockedHref);
+        releaseLockSoon();
+      });
+    });
 
     if (toTop) {
       toTop.addEventListener('click', function () {
@@ -328,10 +362,33 @@
     initMagnetic();
   }
 
+  /* ---------- mobile menu ---------- */
+  function initMenu() {
+    var btn = $('#menuBtn');
+    var panel = $('#mobileMenu');
+    if (!btn || !panel) return;
+
+    function setOpen(open) {
+      panel.classList.toggle('is-open', open);
+      btn.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+
+    btn.addEventListener('click', function () { setOpen(!panel.classList.contains('is-open')); });
+    $$('a', panel).forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    document.addEventListener('click', function (e) {
+      if (!panel.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+    });
+    window.addEventListener('resize', function () { if (window.innerWidth > 900) setOpen(false); }, { passive: true });
+  }
+
   /* ---------- init ---------- */
   function init() {
     initTheme();
     initScrollUI();
+    initMenu();
     initPointerEffects();
 
     var roleEl = $('#roleText');
