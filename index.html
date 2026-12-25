@@ -25,7 +25,49 @@
 .qr-row img{display:block;width:clamp(120px,26vw,160px);height:auto}
 .qr-row figcaption{margin-top:8px;font:500 .85rem "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}
 .heroMedia{max-width:min(100%,300px)}
-@media (min-width:901px){.heroMedia{justify-self:end;margin-inline-start:auto}}</style>
+@media (min-width:901px){.heroMedia{justify-self:end;margin-inline-start:auto}}
+/* ---- mobile ---- */
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{overflow-x:clip}
+header{padding-top:env(safe-area-inset-top,0px);position:sticky;top:0}
+.menu-li{display:none}
+.menu-btn{align-items:center;justify-content:center;width:44px;height:44px;background:none;border:1px solid var(--line,#303030);color:var(--ink,#f2f2f2);border-radius:4px;cursor:pointer}
+.menu-btn .ic-close{display:none}
+.menu-btn.is-open .ic-open{display:none}
+.menu-btn.is-open .ic-close{display:block}
+.mobile-menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg,#0d0d0d);border-bottom:1px solid var(--line,#303030);padding:4px 24px 16px;box-shadow:0 16px 32px rgba(0,0,0,.25)}
+.mobile-menu.is-open{display:block}
+.mobile-menu a{display:block;padding:14px 0;border-top:1px solid var(--line,#303030);text-decoration:none;font-size:1.05rem}
+.mobile-menu a:first-child{border-top:0}
+@media (max-width:900px){
+  nav li.hide{display:none}
+  .menu-li{display:list-item}
+  .menu-btn{display:inline-flex}
+  #theme{min-height:44px}
+  .btn,.links a,.mobile-menu a{min-height:44px}
+  .toTop{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:760px){
+  .wrap{padding-left:20px;padding-right:20px}
+  .row{grid-template-columns:1fr;gap:6px}
+  .certs li{grid-template-columns:1fr;gap:2px}
+  .groups{grid-template-columns:1fr}
+  .contact .mail{font-size:clamp(1.05rem,5.2vw,1.6rem);overflow-wrap:anywhere}
+  .links{flex-wrap:wrap;gap:4px 20px}
+  .links a{display:inline-flex;align-items:center}
+  .qr-row{gap:16px;justify-content:flex-start}
+  .qr-row img{width:clamp(104px,38vw,150px)}
+  .evt img{max-width:100%;height:auto}
+}
+@media (max-width:560px){
+  .hud{grid-template-columns:repeat(2,1fr)}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btns .btn{flex:1 1 100%;display:inline-flex;align-items:center;justify-content:center;min-height:48px}
+  .heroMedia{max-width:min(80%,260px)}
+  #themeLabel{display:none}
+  .panel{padding:18px}
+}
+</style>
 <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -49,8 +91,18 @@
       <li class="hide"><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><button id="theme" type="button" aria-label="Switch to light mode"><span id="themeIcon" aria-hidden="true">☀</span><span id="themeLabel">Light mode</span></button></li>
+      <li class="menu-li"><button id="menuBtn" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg class="ic-open" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>
     </ul>
   </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#activities">Activities</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#certifications">Key achievements</a>
+    <a href="#contact">Contact</a>
+  </div>
 </header>
 
 <main id="top">
@@ -65,7 +117,7 @@
     <div class="btns" data-reveal="up">
       <a class="btn primary" href="#experience">See my experience</a>
       <a class="btn" href="#contact">Get in touch</a>
-      <a class="btn" href="assets/images/HanWinTun_CV.pdf" download="HanWinTun_CV.pdf"><span aria-hidden="true">↓</span> Download CV</a>
+      <a class="btn" href="assets/HanWinTun_CV.pdf" download="HanWinTun_CV.pdf"><span aria-hidden="true">↓</span> Download CV</a>
     </div>
     </div>
     <dl class="hud">
@@ -180,7 +232,7 @@
       <div class="panel" data-reveal="up">
         <p data-reveal="up"><a class="mail" href="mailto:hanwintuneric@gmail.com">hanwintuneric@gmail.com</a></p>
         <p data-reveal="up"><a class="mail" href="tel:+491785009653">+49 1785 009653</a></p>
-        
+        <p data-reveal="up"><a class="btn" href="assets/HanWinTun_CV.pdf" download="HanWinTun_CV.pdf"><span aria-hidden="true">↓</span> Download CV (PDF)</a></p>
         <div class="links" data-reveal="up">
           <a href="https://www.linkedin.com/in/han-win-tun-8152b7356/" rel="noopener" target="_blank">LinkedIn</a>
           <a href="https://github.com/HanwinTun007" rel="noopener" target="_blank">GitHub</a>
