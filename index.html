@@ -19,11 +19,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <style>.logo{display:inline-flex;align-items:center;gap:8px}.logo-mark{flex:none;width:26px;height:26px}
-.qr-row{display:flex;flex-wrap:wrap;gap:28px;margin-top:32px}
+.qr-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,160px));justify-content:start;gap:24px 20px;margin-top:32px}
 .qr-row figure{margin:0;text-align:center}
-.qr-row a{display:block;background:#fff;padding:6px;border:1px solid var(--line)}
-.qr-row img{display:block;width:clamp(120px,26vw,160px);height:auto}
-.qr-row figcaption{margin-top:8px;font:500 .85rem "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}
+.qr-row a{display:block;width:100%;background:#fff;padding:6px;border:1px solid var(--line)}
+.qr-row img{display:block;width:100%;height:auto}
+.qr-row figcaption{margin-top:8px;font:500 .85rem "JetBrains Mono",ui-monospace,monospace;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
 .heroMedia{max-width:min(100%,300px)}
 @media (min-width:901px){.heroMedia{justify-self:end;margin-inline-start:auto}}
 /* ---- mobile ---- */
@@ -55,8 +55,6 @@ header{padding-top:env(safe-area-inset-top,0px);position:sticky;top:0}
   .contact .mail{font-size:clamp(1.05rem,5.2vw,1.6rem);overflow-wrap:anywhere}
   .links{flex-wrap:wrap;gap:4px 20px}
   .links a{display:inline-flex;align-items:center}
-  .qr-row{gap:16px;justify-content:flex-start}
-  .qr-row img{width:clamp(104px,38vw,150px)}
   .evt img{max-width:100%;height:auto}
 }
 @media (max-width:560px){
