@@ -252,6 +252,15 @@ header{padding-top:env(safe-area-inset-top,0px)}
   .panel{padding:18px}
 }
 
+/* Education photo (under the dates) */
+.edu-meta{display:flex;flex-direction:column;gap:10px}
+.edu-photo{margin:0;overflow:hidden}
+.edu-photo img{display:block;width:100%;height:auto;border:1px solid var(--line);transition:transform .8s var(--ease)}
+.edu-photo:hover img{transform:scale(1.04)}
+@media (max-width:760px){
+  .edu-photo{max-width:240px}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   html.js .loader{display:none!important}
